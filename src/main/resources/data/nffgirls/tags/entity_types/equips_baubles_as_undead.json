@@ -3,6 +3,9 @@
   "replace": false,
   "values" : [
     "#nffgirls:can_equip_soul_amulet",
-    "nffgirls:hmag_ghastly_seeker"
+    "nffgirls:hmag_ghastly_seeker",
+    "nffgirls:hmag_cursed_doll",
+    "nffgirls:hmag_dullahan",
+    "nffgirls:hmag_dodomeki"
   ]
 }

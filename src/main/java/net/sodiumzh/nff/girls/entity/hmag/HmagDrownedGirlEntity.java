@@ -32,8 +32,10 @@ import net.sodiumzh.nff.girls.registry.NFFGirlsConfigs;
 import net.sodiumzh.nff.girls.registry.NFFGirlsEntityTypes;
 import net.sodiumzh.nff.girls.sound.NFFGirlsSoundPresets;
 import net.sodiumzh.nff.girls.util.NFFGirlsEntityStatics;
+import net.sodiumzh.nff.services.entity.ai.NFFTamedMobAIState;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.*;
 import net.sodiumzh.nff.services.entity.ai.goal.preset.target.NFFHurtByTargetGoal;
+import net.sodiumzh.nff.services.entity.taming.INFFTamed;
 import net.sodiumzh.nff.services.entity.taming.INFFTamedAmphibious;
 import net.sodiumzh.nff.services.entity.taming.NFFTamedStatics;
 import net.sodiumzh.nff.services.entity.taming.NFFTamingMapping;
@@ -62,7 +64,7 @@ public class HmagDrownedGirlEntity extends DrownedGirlEntity implements INFFGirl
 
 	@Override
 	protected void registerGoals() {
-		goalSelector.addGoal(1, new NFFAmphibiousGoals.GoToWaterGoal(this, 1.0D));
+		goalSelector.addGoal(1, new HmagDrownedGirlEntity.GoToWaterGoal(this, 1.0D));
 		goalSelector.addGoal(1, new NFFRestrictSunGoal(this));
 		goalSelector.addGoal(2, new NFFFleeSunGoal(this, 1));
 		goalSelector.addGoal(3, new NFFGirlsTridentAttackGoal(this, 1.0D, 40, 10.0F));
@@ -287,6 +289,15 @@ public class HmagDrownedGirlEntity extends DrownedGirlEntity implements INFFGirl
 	public Component getTypeName() {
 		EntityType<?> typeBefore = NFFTamingMapping.getTypeBefore(this);
 		return typeBefore != null ? typeBefore.getDescription() : super.getTypeName();
+	}
+
+	private static class GoToWaterGoal extends NFFAmphibiousGoals.GoToWaterGoal {
+
+		public GoToWaterGoal(INFFTamed pMob, double pSpeedModifier) {
+			super(pMob, pSpeedModifier);
+			this.disallowAllStates();
+			this.allowState(NFFTamedMobAIState.WANDER);
+		}
 	}
 
 }

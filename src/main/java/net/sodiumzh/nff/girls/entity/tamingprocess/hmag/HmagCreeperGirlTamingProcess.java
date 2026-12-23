@@ -73,7 +73,7 @@ public class HmagCreeperGirlTamingProcess extends TamingProcessItemGivingProgres
 			int ta = tamable.getGeneralNBT().getInt(NBT_KEY_FINAL_EXPLOSION_TICKS_AFTER);
 			if (mob.distanceToSqr(player) >= 64.0f)
 			{
-				this.interrupt(player, cg, false);
+				NFFGirlsTamingRules.tickContinuousProgressLoss(this, mob);
 			}
 			else if (tb > 0)
 			{
