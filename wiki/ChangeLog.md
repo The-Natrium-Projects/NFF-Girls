@@ -1,5 +1,11 @@
 # Change Log
 
+### 0.x.35
+
+Fixed Dullahan, Dodomeki and Ghastly Seeker being hostile to players with Undead Affinity.
+
+
+
 ### 0.x.34
 
 Now favorability drops by 5 instead of 20 on death.
