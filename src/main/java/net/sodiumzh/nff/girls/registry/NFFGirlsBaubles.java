@@ -128,7 +128,8 @@ public class NFFGirlsBaubles {
                 .addDefaultModifier(true, Attributes.ATTACK_DAMAGE, 3d, AttributeModifier.Operation.ADDITION)
                 .environmentResistance()
                 .descEquippingCondition()
-                .descAllModifiers()));
+                .descAllModifiers()
+                .descEnvironmentResistance()));
 
     public static final RegistryObject<NFFGirlsDedicatedBaubleItem> SOUL_AMULET_II = BAUBLE_ITEMS.register("soul_amulet_ii", () ->
         new NFFGirlsDedicatedBaubleItem(new ResourceLocation(NFFGirls.MOD_ID, "soul_amulet"), 2, 3, new Item.Properties(),
@@ -141,7 +142,8 @@ public class NFFGirlsBaubles {
                 .addDefaultModifier(true, NFFGirlsEntityAttributes.XP_GAIN_RATE.get(), 0.05d, AttributeModifier.Operation.ADDITION)
                 .environmentResistance()
                 .descEquippingCondition()
-                .descAllModifiers()));
+                .descAllModifiers()
+                .descEnvironmentResistance()));
 
     public static final RegistryObject<NFFGirlsDedicatedBaubleItem> SOUL_AMULET_III = BAUBLE_ITEMS.register("soul_amulet_iii", () ->
         new NFFGirlsDedicatedBaubleItem(new ResourceLocation(NFFGirls.MOD_ID, "soul_amulet"), 3, 4, new Item.Properties(),
@@ -154,7 +156,8 @@ public class NFFGirlsBaubles {
                 .addDefaultModifier(true, NFFGirlsEntityAttributes.XP_GAIN_RATE.get(), 0.1d, AttributeModifier.Operation.ADDITION)
                 .environmentResistance()
                 .descEquippingCondition()
-                .descAllModifiers())
+                .descAllModifiers()
+                .descEnvironmentResistance())
             .alwaysFoil().cast());
 
     public static final RegistryObject<NFFGirlsDedicatedBaubleItem> SOUL_AMULET_IV = BAUBLE_ITEMS.register("soul_amulet_iv", () ->
@@ -170,7 +173,8 @@ public class NFFGirlsBaubles {
                 .addModifier(false, NFFGirlsEntityAttributes.LOOTING_LEVEL.get(), 1d, AttributeModifier.Operation.ADDITION, new ResourceLocation(NFFGirls.MOD_ID, "soul_amulet_looting_level"), null, null)
                 .environmentResistance()
                 .descEquippingCondition()
-                .descAllModifiers())
+                .descAllModifiers()
+                .descEnvironmentResistance())
             .alwaysFoil().cast());
 
    // AMULETS
@@ -181,7 +185,8 @@ public class NFFGirlsBaubles {
                 .addDefaultModifier(true, Attributes.ARMOR, 4.0d, AttributeModifier.Operation.ADDITION)
                 .addDefaultModifier(true, Attributes.MAX_HEALTH, 15.0d, AttributeModifier.Operation.ADDITION)
                 .environmentResistance()
-                .descAllModifiers()));
+                .descAllModifiers()
+                .descEnvironmentResistance()));
 
     public static final RegistryObject<NFFGirlsDedicatedBaubleItem> RESISTANCE_AMULET_II = BAUBLE_ITEMS.register("resistance_amulet_ii", () ->
         new NFFGirlsDedicatedBaubleItem(new ResourceLocation(NFFGirls.MOD_ID, "resistance_amulet"), 2, 3, new Item.Properties(),
@@ -190,7 +195,8 @@ public class NFFGirlsBaubles {
                 .addDefaultModifier(true, Attributes.MAX_HEALTH, 25.0d, AttributeModifier.Operation.ADDITION)
                 .addDefaultModifier(true, Attributes.KNOCKBACK_RESISTANCE, 0.1d, AttributeModifier.Operation.MULTIPLY_BASE)
                 .environmentResistance()
-                .descAllModifiers()));
+                .descAllModifiers()
+                .descEnvironmentResistance()));
 
     public static final RegistryObject<NFFGirlsDedicatedBaubleItem> RESISTANCE_AMULET_III = BAUBLE_ITEMS.register("resistance_amulet_iii", () ->
         new NFFGirlsDedicatedBaubleItem(new ResourceLocation(NFFGirls.MOD_ID, "resistance_amulet"), 3, 4, new Item.Properties(),
@@ -199,7 +205,8 @@ public class NFFGirlsBaubles {
                 .addDefaultModifier(true, Attributes.MAX_HEALTH, 40.0d, AttributeModifier.Operation.ADDITION)
                 .addDefaultModifier(true, Attributes.KNOCKBACK_RESISTANCE, 0.3d, AttributeModifier.Operation.MULTIPLY_BASE)
                 .environmentResistance()
-                .descAllModifiers())
+                .descAllModifiers()
+                .descEnvironmentResistance())
             .alwaysFoil().cast());
 
     public static final RegistryObject<NFFGirlsDedicatedBaubleItem> CORRUPTED_AMULET = BAUBLE_ITEMS.register("corrupted_amulet", () ->
@@ -643,7 +650,8 @@ public class NFFGirlsBaubles {
                 .addDefaultModifier(true, NFFGirlsEntityAttributes.PERSISTENT_HEALING.get(), 0.15d, AttributeModifier.Operation.ADDITION)
                 .addDefaultModifier(true, Attributes.MAX_HEALTH, 10d, AttributeModifier.Operation.ADDITION)
                 .environmentResistance()
-                .descAllModifiers()));
+                .descAllModifiers()
+                .descEnvironmentResistance()));
 
     public static final RegistryObject<NFFGirlsDedicatedBaubleItem> LIFE_JADE_II = BAUBLE_ITEMS.register("life_jade_ii", () ->
         new NFFGirlsDedicatedBaubleItem(new ResourceLocation(NFFGirls.MOD_ID, "life_jade"), 2, 3, new Item.Properties(),
@@ -651,7 +659,8 @@ public class NFFGirlsBaubles {
                 .addDefaultModifier(true, NFFGirlsEntityAttributes.PERSISTENT_HEALING.get(), 0.2d, AttributeModifier.Operation.ADDITION)
                 .addDefaultModifier(true, Attributes.MAX_HEALTH, 20d, AttributeModifier.Operation.ADDITION)
                 .environmentResistance()
-                .descAllModifiers()));
+                .descAllModifiers()
+                .descEnvironmentResistance()));
 
     public static final RegistryObject<NFFGirlsDedicatedBaubleItem> LIFE_JADE_III = BAUBLE_ITEMS.register("life_jade_iii", () ->
         new NFFGirlsDedicatedBaubleItem(new ResourceLocation(NFFGirls.MOD_ID, "life_jade"), 3, 5, new Item.Properties(),
@@ -660,7 +669,8 @@ public class NFFGirlsBaubles {
                 .addDefaultModifier(true, Attributes.MAX_HEALTH, 25d, AttributeModifier.Operation.ADDITION)
                 .addDefaultModifier(true, Attributes.ARMOR, 3d, AttributeModifier.Operation.ADDITION)
                 .environmentResistance()
-                .descAllModifiers())
+                .descAllModifiers()
+                .descEnvironmentResistance())
             .alwaysFoil().cast());
 
     public static final RegistryObject<NFFGirlsDedicatedBaubleItem> AQUA_JADE = BAUBLE_ITEMS.register("aqua_jade", () ->
@@ -834,7 +844,8 @@ public class NFFGirlsBaubles {
     public static final RegistryObject<NFFGirlsDedicatedBaubleItem> RESISTANCE_CORE = BAUBLE_ITEMS.register("resistance_core", () ->
         new NFFGirlsDedicatedBaubleItem(new ResourceLocation(NFFGirls.MOD_ID, "resistance_core"), 1, 0, new Item.Properties(),
             () -> new NFFGirlsBaubleProperties()
-                .environmentResistance()));
+                .environmentResistance()
+                .descEnvironmentResistance()));
 
     public static final Supplier<NFFGirlsBaubleBehavior> INSOMNIA_FRUIT =
         Suppliers.memoize(() -> new NFFGirlsBaubleBehavior(ModItems.INSOMNIA_FRUIT.get(),
