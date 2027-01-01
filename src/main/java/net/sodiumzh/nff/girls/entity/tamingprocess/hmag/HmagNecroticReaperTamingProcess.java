@@ -35,6 +35,7 @@ public class HmagNecroticReaperTamingProcess extends NFFTamingProcess
 	protected static final String NBT_KEY_HIT_COUNT = "already_hits";
 	protected static final String NBT_KEY_ONGOING_PLAYER_UUID = "ongoing_player_uuid";
 	protected static final String TIMER_NO_ATTACK_EXPIRING_TIME = "no_attack_expire_time";
+	private static final int NO_ATTACK_TIMEOUT_TICKS = 30 * 20;
 
 	/**
 	 * Init on adding capability to mob
@@ -66,6 +67,8 @@ public class HmagNecroticReaperTamingProcess extends NFFTamingProcess
 		NFFTamableComponent cap = NFFTamableComponent.getOrDefault(mob);
 		cap.getGeneralNBT().remove(NBT_KEY_ONGOING_PLAYER_UUID);
 		cap.getGeneralNBT().putInt(NBT_KEY_HIT_COUNT, 0);
+		if (cap.getTimerComponent().hasGeneralTimer(TIMER_NO_ATTACK_EXPIRING_TIME))
+			cap.getTimerComponent().removeGeneralTimer(TIMER_NO_ATTACK_EXPIRING_TIME, false);
 		mob.setLastHurtByPlayer(null);
 		mob.setTarget(null);
 		if (!isQuiet)
@@ -125,12 +128,8 @@ public class HmagNecroticReaperTamingProcess extends NFFTamingProcess
 		// At this time this mob may be on process of others who is absent in the level. Just take the ownership and inherit the progress
 		cap.getGeneralNBT().putUUID(NBT_KEY_ONGOING_PLAYER_UUID, player.getUUID());
 
-		// The first hit, add player info
-		if (hits == 0 || !cap.getTimerComponent().hasGeneralTimer(TIMER_NO_ATTACK_EXPIRING_TIME)/* 0.2.30.2 fixed a missing-timer issue. Port the old mob */)
-		{
-			// After 10s without attacking player, interrupt
-			cap.getTimerComponent().addTimer(TIMER_NO_ATTACK_EXPIRING_TIME, 30 * 20, 1, true);
-		}
+		if (hits == 0 || !cap.getTimerComponent().hasGeneralTimer(TIMER_NO_ATTACK_EXPIRING_TIME))
+			resetAttackTimer(cap);
 
 		// The last hit, befriend
 		if (hits == 5)
@@ -184,25 +183,9 @@ public class HmagNecroticReaperTamingProcess extends NFFTamingProcess
 				return;
 			}
 			
-			// If not attacked player for 10s, drop level by 1 (except creative)
-			int atkCtd = cap.getGeneralNBT().getInt(TIMER_NO_ATTACK_EXPIRING_TIME);
-			if (atkCtd <= 0)
-			{
-				if (!player.isCreative() && cap.getGeneralNBT().getInt(NBT_KEY_HIT_COUNT) > 0)
-				{
-					int hits = cap.getGeneralNBT().getInt(NBT_KEY_HIT_COUNT);
-						cap.getGeneralNBT().putInt(NBT_KEY_HIT_COUNT, hits - 1);
-					if (cap.getGeneralNBT().getInt(NBT_KEY_HIT_COUNT) <= 0)
-						interrupt(player, mob, true);
-					NFUParticleStatics.sendParticlesToEntity(mob, ParticleTypes.ANGRY_VILLAGER, mob.getBbHeight() - 0.2, 0.3d, 1, 1d);
-					cap.getGeneralNBT().putInt(TIMER_NO_ATTACK_EXPIRING_TIME, 200);// Reset timer
-				}
-
-			}
-			else 
-			{
-				cap.getGeneralNBT().putInt(TIMER_NO_ATTACK_EXPIRING_TIME, atkCtd - 1);
-			}			
+			// Restore the timer for older saves with only the legacy NBT countdown.
+			if (!cap.getTimerComponent().hasGeneralTimer(TIMER_NO_ATTACK_EXPIRING_TIME))
+				resetAttackTimer(cap);
 
 			// Send smoke particles during befriending process
 			int hitCount = cap.getGeneralNBT().getInt(NBT_KEY_HIT_COUNT);
@@ -218,33 +201,31 @@ public class HmagNecroticReaperTamingProcess extends NFFTamingProcess
 		
 	}
 	
+	private void resetAttackTimer(NFFTamableComponent cap) {
+		cap.getTimerComponent().addTimer(TIMER_NO_ATTACK_EXPIRING_TIME, NO_ATTACK_TIMEOUT_TICKS, true);
+	}
+
 	@Override
-	public void onAttackProcessingPlayer(Mob mob, Player player, double damageGiven)
-	{
-		NFFTamableComponent cap = this.getTamable(mob);
-		if (cap.getGeneralNBT().contains(TIMER_NO_ATTACK_EXPIRING_TIME))
-		{
-			cap.getGeneralNBT().putInt(TIMER_NO_ATTACK_EXPIRING_TIME, 30 * 20);
-		}
+	public void onAttackProcessingPlayer(Mob mob, Player player, double damageGiven) {
+		resetAttackTimer(this.getTamable(mob));
 	}
 
 	@Override
 	public void onGeneralTimerExpire(Mob mob, String key) {
-		NFFTamableComponent tamable = NFFTamableComponent.getOrDefault(mob);
-		if (tamable.getGeneralNBT().hasUUID(NBT_KEY_ONGOING_PLAYER_UUID)) {
-			Player player = tamable.getEntity().level().getPlayerByUUID(tamable.getGeneralNBT().getUUID(NBT_KEY_ONGOING_PLAYER_UUID));
-			if (player == null || !player.isCreative() && tamable.getGeneralNBT().getInt(NBT_KEY_HIT_COUNT) > 0) {
-				int hits = tamable.getGeneralNBT().getInt(NBT_KEY_HIT_COUNT);
-				tamable.getGeneralNBT().putInt(NBT_KEY_HIT_COUNT, hits - 1);
-				if (tamable.getGeneralNBT().getInt(NBT_KEY_HIT_COUNT) <= 0) {
-					this.interrupt(player, tamable.getEntity(), true);
-					return;
-				}
-				NFUParticleStatics.sendParticlesToEntity(tamable.getEntity(), ParticleTypes.ANGRY_VILLAGER, tamable.getEntity().getBbHeight() - 0.2, 0.3d, 2, 1d);
+		if (!TIMER_NO_ATTACK_EXPIRING_TIME.equals(key)) return;
+		NFFTamableComponent cap = this.getTamable(mob);
+		if (!cap.getGeneralNBT().hasUUID(NBT_KEY_ONGOING_PLAYER_UUID)) return;
+
+		Player player = mob.level().getPlayerByUUID(cap.getGeneralNBT().getUUID(NBT_KEY_ONGOING_PLAYER_UUID));
+		if (player == null || !player.isCreative()) {
+			int hits = cap.getGeneralNBT().getInt(NBT_KEY_HIT_COUNT) - 1;
+			if (hits <= 0) {
+				interrupt(player, mob, true);
+				return;
 			}
-			tamable.getGeneralNBT().putInt(TIMER_NO_ATTACK_EXPIRING_TIME, 30 * 20);// Reset timer
-		} else {
-			this.interruptAll(mob, false);
+			cap.getGeneralNBT().putInt(NBT_KEY_HIT_COUNT, hits);
+			NFUParticleStatics.sendParticlesToEntity(mob, ParticleTypes.ANGRY_VILLAGER, mob.getBbHeight() - 0.2, 0.3d, 2, 1d);
 		}
+		resetAttackTimer(cap);
 	}
 }
