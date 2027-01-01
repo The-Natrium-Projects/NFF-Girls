@@ -373,7 +373,7 @@ public class NFFGirlsBaubleProperties {
         }
 
         public static Component getDescriptionStatic() {
-            return NFUInfoStatics.createTranslatable("info.nffgirls.bauble.environment_immunity");
+            return NFUInfoStatics.createTranslatable("tooltip.nffgirls.bauble.environment_immunity");
         }
     }
 
