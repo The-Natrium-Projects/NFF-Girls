@@ -70,7 +70,6 @@ public abstract class MobApplicableItemTableJeiCategory<T extends MobApplicableI
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, T recipe, IFocusGroup focuses) {
         List<List<ItemStack>> itemList = recipe.getMergedEntries().orElse(List.of());
-        if (itemList.isEmpty()) return;
         ItemStack focus = focuses.getItemStackFocuses().findFirst()
             .filter(f -> f.getRole().equals(RecipeIngredientRole.INPUT))
             .flatMap(f -> f.getTypedValue().getItemStack())
@@ -85,6 +84,7 @@ public abstract class MobApplicableItemTableJeiCategory<T extends MobApplicableI
                 .addTooltipCallback((view, tooltip) ->
                     tooltip.add(NFUInfoStatics.createTranslatable("jei.nffgirls.guide_egg_tip")));
         }
+        if (itemList.isEmpty()) return;
         if (focus != null &&
             (egg.isEmpty() || !focus.is(egg.getItem())) &&
             itemList.stream().flatMap(List::stream).noneMatch(item -> item.is(focus.getItem())))

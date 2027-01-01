@@ -9,7 +9,7 @@ The Alraune's favorite items are Cureberries, Randomberries, XP Berries and Myst
 Spore Blossoms and other flowers.
 <NEWLINE>
 After being friendly, it has 3 Bauble slots. It can shoot Poisonous seeds to the enemy, cause Poison I, Weakness I
-and Slowness I effects. The seed doesn't affect the owner, the owner's other monster girls and tamed animals.
+and Slowness I effects. The seed doesn't affect the owner, the owner's other monster girls and pets.
 <NEWLINE>
 When it sees an ally with health <50%, it can shoot a healing seed, providing healing by 1 and Regeneration I effect.
 <NEWLINE>

@@ -2,17 +2,17 @@
 <NEWLINE>
 <NEWLINE>
 <NEWLINE>
-To get friendly with a Jiangshi, you must "tame" it in a style of the Taoist.
+To get friendly with a Jiangshi, follow a Taoist ritual.
 <NEWLINE>
 First you need to prepare some Taoist Talismans. Use a talisman on a Jiangshi will freeze its actions for 10s. When frozen,
 it will obtain 20 extra armor value. Then you need to attack it with a Peach-Wood Sword when it's frozen. After attacking,
 it will be immediately unfrozen and the talisman has a chance to be recovered. You need overall 6 hits to finish the process.
 <NEWLINE>
 Each time you hit the Jiangshi, it will become stronger and release more smoke particles. After 3 hits, it will be hit by
-a thunderbolt, and it's knock-back will become really strong. After 6 hits, another thunderbolt will strike, and it's finally
-tamed.
+a thunderbolt, and it's knock-back will become really strong. After 6 hits, another thunderbolt will strike, and they become
+friendly.
 <NEWLINE>
-Besides taming the Jiangshi, the Peach-Wood Sword is also a powerful weapon against the undead mobs. When hit an undead mob,
+Besides its role in friending Jiangshi, the Peach-Wood Sword is a powerful weapon against undead mobs. When hit an undead mob,
 it will deal damage with an amount 50% of the mob's maximum health, bypassing vanilla damage reducing mechanics. The extra
 damage will consume extra durability, and note that its durability is only equal to the Wooden Sword.
 <NEWLINE>

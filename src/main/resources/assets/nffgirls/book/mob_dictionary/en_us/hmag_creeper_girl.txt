@@ -16,7 +16,7 @@ you can use a Particle of Lightning by Shift + Right-click to charge it, and its
 Shift + Right-click your charged Creeper Girl to uncharge it and recover a Particle of Lightning.
 <NEWLINE>
 Its explosions will not hurt itself, but can hurt any players and mobs. The explosions will not kill the owner's other
-monster girls or tamed animals, but can kill its owner.
+monster girls or pets, but can kill its owner.
 <NEWLINE>
 The Creeper Girl can be healed with the Redstone, Gunpowder and Redstone Block.
 

@@ -26,6 +26,15 @@ public class FriendingItemJeiMobEntry extends MobApplicableItemTableJeiMobEntry 
         super(type);
     }
 
+    private static String descriptionKey(ResourceLocation key) {
+        return "jei." + key.getNamespace() + ".friending_condition." + key.getPath();
+    }
+
+    public static boolean hasMobDescription(EntityType<?> type) {
+        ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(type);
+        return key != null && I18n.exists(descriptionKey(key));
+    }
+
     @Override
     public void tryInitialize() {
         try {
@@ -35,8 +44,14 @@ public class FriendingItemJeiMobEntry extends MobApplicableItemTableJeiMobEntry 
             }
             if (!entries.isValidated()) {
                 if (NFFGirlsJeiStatics.ALL_FRIENDING_ITEM_TABLES.get().isValidated()) {
-                    itemTableKey.setAndValidate(NFFGirlsJeiStatics.ALL_FRIENDING_ITEM_TABLES.get().get().get(entityType).getA());
-                    entries.setAndValidate(NFFGirlsJeiStatics.ALL_FRIENDING_ITEM_TABLES.get().get().get(entityType).getB());
+                    var table = NFFGirlsJeiStatics.ALL_FRIENDING_ITEM_TABLES.get().get().get(entityType);
+                    if (table == null) {
+                        if (!hasMobDescription(entityType)) return;
+                        entries.setAndValidate(MobApplicableItemTableJeiRecord.fromTable(null));
+                    } else {
+                        itemTableKey.setAndValidate(table.getA());
+                        entries.setAndValidate(table.getB());
+                    }
                     mergeEntries();
                 }
                 else Optional.ofNullable(mc.player).ifPresent(NFFGirlsJeiStatics::requestJeiDataSync);
@@ -59,14 +74,10 @@ public class FriendingItemJeiMobEntry extends MobApplicableItemTableJeiMobEntry 
         // the item grid, and never overlaps them.
         final int titleY = 118;
         final int textY = 128;
-        if (itemTableKey.isValidated()
+        boolean hasMobHint = hasMobDescription(entityType);
+        if ((hasMobHint || itemTableKey.isValidated())
             && I18n.exists("jei.nffgirls.friending_condition.condition")) {
-            ResourceLocation tableKey = itemTableKey.get();
-            String tableDescKey = "jei." + tableKey.getNamespace() + ".friending_condition." + tableKey.getPath();
-            ResourceLocation hostKey = ForgeRegistries.ENTITY_TYPES.getKey(entityType);
-            String mobDescKey = hostKey != null
-                ? "jei." + hostKey.getNamespace() + ".friending_condition." + hostKey.getPath() : null;
-            String descKey = mobDescKey != null && I18n.exists(mobDescKey) ? mobDescKey : tableDescKey;
+            String descKey = descriptionKey(hasMobHint ? ForgeRegistries.ENTITY_TYPES.getKey(entityType) : itemTableKey.get());
             guiGraphics.drawString(Minecraft.getInstance().font,
                 NFUInfoStatics.createTranslatable("jei.nffgirls.friending_condition.condition"),
                 2, titleY, 8, false);
