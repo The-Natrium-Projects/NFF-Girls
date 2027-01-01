@@ -1,10 +1,12 @@
 package net.sodiumzh.nff.girls.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.sodiumzh.nff.girls.registry.NFFGirlsBlocks;
@@ -20,6 +22,13 @@ public class SoulCarpetBlock extends CarpetBlock
 	public SoulCarpetBlock(Properties prop) 
 	{
 		super(prop);
+	}
+
+	@Override
+	public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos)
+	{
+		BlockPos below = pos.below();
+		return level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
 	}
 
 	@Override
